@@ -91,7 +91,7 @@ def clean_data(df):
     print("=" * 60)
 
     before = len(df)
-    df = df.drop_duplicates()
+    df = df.drop_duplicates().copy()
     after = len(df)
     print(f"  Removed {before - after} duplicate rows ({before} → {after})")
 
