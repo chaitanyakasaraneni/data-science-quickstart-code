@@ -10,6 +10,8 @@ Demonstrates key EDA techniques:
 - Box plots for outlier detection
 """
 
+import os
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -84,7 +86,7 @@ def perform_eda(df):
 
     # 3. Box Plot — Price by Bedrooms
     bedroom_groups = [df[df["bedrooms"] == b]["price"].values for b in sorted(df["bedrooms"].unique())]
-    bp = axes[1, 0].boxplot(bedroom_groups, labels=sorted(df["bedrooms"].unique()), patch_artist=True)
+    bp = axes[1, 0].boxplot(bedroom_groups, tick_labels=sorted(df["bedrooms"].unique()), patch_artist=True)
     for patch in bp["boxes"]:
         patch.set_facecolor("#2B579A")
         patch.set_alpha(0.6)
@@ -109,6 +111,7 @@ def perform_eda(df):
     fig.colorbar(im, ax=axes[1, 1], fraction=0.046, pad=0.04)
 
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-03", exist_ok=True)
     plt.savefig("sample-outputs/chapter-03/eda_output.png", dpi=150, bbox_inches="tight")
     plt.show()
     print("\nFigure saved as 'sample-outputs/chapter-03/eda_output.png'")
