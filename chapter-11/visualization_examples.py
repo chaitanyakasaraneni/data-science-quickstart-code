@@ -11,6 +11,8 @@ Demonstrates a variety of visualization types using Matplotlib:
 - Subplots for dashboard-style layouts
 """
 
+import os
+
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
@@ -138,6 +140,7 @@ def business_dashboard():
     ax6.grid(True, alpha=0.3)
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
+    os.makedirs("sample-outputs/chapter-11", exist_ok=True)
     plt.savefig("sample-outputs/chapter-11/business_dashboard.png", dpi=150, bbox_inches="tight")
     print("\nFigure saved: sample-outputs/chapter-11/business_dashboard.png")
     print("  Contains 6 visualization types: grouped bar, stacked bar,")
@@ -186,6 +189,7 @@ def storytelling_visualization():
     ax.set_xlim(0, 25)
 
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-11", exist_ok=True)
     plt.savefig("sample-outputs/chapter-11/storytelling_viz.png", dpi=150, bbox_inches="tight")
     print("Figure saved: sample-outputs/chapter-11/storytelling_viz.png")
 
