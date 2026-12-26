@@ -17,7 +17,7 @@ This repository contains all companion code examples for *The Data Science Quick
 | 4 | Data Wrangling & Transformation | `data_transformation.py` | pandas |
 | 5 | Statistical Foundations | `hypothesis_testing.py` | scipy, numpy |
 | 7 | Supervised Learning Techniques | `linear_regression.py` | scikit-learn, pandas |
-| 8 | Unsupervised Learning Techniques | `clustering_comparison.py` | scikit-learn, matplotlib |
+| 8 | Unsupervised Learning Techniques | `clustering_comparison.py`, `pca_wine.py` | scikit-learn, matplotlib |
 | 9 | Deep Learning & Neural Networks | `neural_network.py` | numpy, scikit-learn, matplotlib |
 | 10 | Natural Language Processing | `text_processing.py` | nltk |
 | 11 | Data Visualization Techniques | `visualization_examples.py` | matplotlib, numpy |
