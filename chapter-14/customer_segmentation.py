@@ -9,6 +9,8 @@ Demonstrates customer segmentation using RFM analysis and K-Means:
 - Visualization of customer segments
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -222,6 +224,7 @@ def visualize_segments(df, rfm_scaled, labels):
 
     plt.suptitle("Customer Segmentation Analysis", fontsize=14, fontweight="bold")
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-14", exist_ok=True)
     plt.savefig("sample-outputs/chapter-14/customer_segments.png", dpi=150, bbox_inches="tight")
     print("\nFigure saved: sample-outputs/chapter-14/customer_segments.png")
 
