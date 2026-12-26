@@ -147,8 +147,9 @@ def logistic_regression_demo():
     X = df.drop("churned", axis=1)
     y = df["churned"]
 
+    # Few customers churn, so stratify to keep the same churn rate in both sets
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=42
+        X, y, test_size=0.2, random_state=42, stratify=y
     )
 
     # Scale features for logistic regression

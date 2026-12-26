@@ -9,6 +9,8 @@ Demonstrates time series forecasting:
 - Forecast visualization
 """
 
+import os
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -63,6 +65,7 @@ def decomposition_demo(ts):
 
     plt.suptitle("Seasonal Decomposition of Monthly Sales", fontsize=14, fontweight="bold")
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-15", exist_ok=True)
     plt.savefig("sample-outputs/chapter-15/decomposition.png", dpi=150, bbox_inches="tight")
     print("\nFigure saved: sample-outputs/chapter-15/decomposition.png")
     print(f"\n  Observations: {len(ts)} months")
@@ -174,6 +177,7 @@ def visualize_forecasts(ts, train, test, arima_forecast_vals, sarima_forecast_va
 
     plt.suptitle("Time Series Forecasting: ARIMA vs SARIMA", fontsize=14, fontweight="bold")
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-15", exist_ok=True)
     plt.savefig("sample-outputs/chapter-15/forecast_comparison.png", dpi=150, bbox_inches="tight")
     print("\nFigure saved: sample-outputs/chapter-15/forecast_comparison.png")
 

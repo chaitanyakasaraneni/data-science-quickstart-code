@@ -9,6 +9,8 @@ Demonstrates and visually compares K-Means and DBSCAN:
 - Elbow method for choosing K
 """
 
+import os
+
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans, DBSCAN
@@ -59,6 +61,7 @@ def compare_on_moons():
 
     plt.suptitle("K-Means vs DBSCAN on Non-Linear Data", fontsize=14, fontweight="bold", y=1.02)
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-08", exist_ok=True)
     plt.savefig("sample-outputs/chapter-08/clustering_moons.png", dpi=150, bbox_inches="tight")
     print("Figure saved: sample-outputs/chapter-08/clustering_moons.png")
 
@@ -114,6 +117,7 @@ def compare_on_blobs():
 
     plt.suptitle("K-Means vs DBSCAN on Spherical Clusters", fontsize=14, fontweight="bold", y=1.02)
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-08", exist_ok=True)
     plt.savefig("sample-outputs/chapter-08/clustering_blobs.png", dpi=150, bbox_inches="tight")
     print("Figure saved: sample-outputs/chapter-08/clustering_blobs.png")
 
@@ -149,6 +153,7 @@ def elbow_method():
     plt.legend()
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
+    os.makedirs("sample-outputs/chapter-08", exist_ok=True)
     plt.savefig("sample-outputs/chapter-08/elbow_method.png", dpi=150)
     print("\nFigure saved: sample-outputs/chapter-08/elbow_method.png")
     print("\n  The 'elbow' at K=4 indicates the optimal number of clusters,")
