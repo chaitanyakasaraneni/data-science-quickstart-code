@@ -21,6 +21,7 @@ This repository contains all companion code examples for *The Data Science Quick
 | 9 | Deep Learning & Neural Networks | `one_neuron.py`, `neural_network.py` | numpy, scikit-learn, matplotlib |
 | 10 | Natural Language Processing | `text_processing.py` | nltk |
 | 11 | Data Visualization Techniques | `visualization_examples.py` | matplotlib, numpy |
+| 12 | MapReduce Word Count (Fig. 12.1) | `mapreduce_word_count.py` | none (pyspark optional) |
 | 14 | Data Science for Business Analytics | `customer_segmentation.py` | scikit-learn, pandas |
 | 15 | Time Series Analysis | `arima_forecasting.py` | statsmodels, matplotlib |
 | 17 | Data Science Tools & Technologies | `jupyter_workflow.ipynb` | pandas, matplotlib, scikit-learn |
@@ -60,7 +61,7 @@ Some examples generate sample data internally for demonstration purposes. Where 
 
 ## Chapter Overview
 
-- **Chapters 1, 6, 12, 13, 16, 19, 20** do not have companion code — these chapters cover conceptual, ethical, or forward-looking topics best suited to prose discussion. Diagrams for these chapters are included in the book itself.
+- **Chapters 1, 6, 13, 16, 19, 20** do not have companion code — these chapters cover conceptual, ethical, or forward-looking topics best suited to prose discussion. Diagrams for these chapters are included in the book itself.
 
 ## Requirements
 
@@ -73,6 +74,8 @@ All dependencies are listed in `requirements.txt`. The major libraries used are:
 - **scipy** — statistical testing
 - **statsmodels** — time series analysis
 - **nltk** — natural language processing
+
+The Chapter 12 script runs without extra packages. To also see its optional Spark version, install Java and run `pip install pyspark`.
 
 The Chapter 9 neural network is implemented with NumPy alone (no deep-learning framework) so the forward pass, backpropagation, and parameter updates described in §9.2 are visible in the source.
 
