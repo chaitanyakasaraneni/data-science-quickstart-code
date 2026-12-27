@@ -23,7 +23,7 @@ This repository contains all companion code examples for *The Data Science Quick
 | 11 | Data Visualization Techniques | `visualization_examples.py` | matplotlib, numpy |
 | 12 | MapReduce Word Count (Fig. 12.1) | `mapreduce_word_count.py` | none (pyspark optional) |
 | 14 | Data Science for Business Analytics | `customer_segmentation.py` | scikit-learn, pandas |
-| 15 | Time Series Analysis | `arima_forecasting.py` | statsmodels, matplotlib |
+| 15 | Time Series Analysis | `arima_forecasting.py` (data: `data/chapter-15/monthly_sales.csv`) | statsmodels, matplotlib |
 | 17 | Data Science Tools & Technologies | `jupyter_workflow.ipynb` | pandas, matplotlib, scikit-learn |
 | 18 | The Role of AI in Data Science | `automl_gridsearch.py` | scikit-learn |
 
@@ -57,7 +57,7 @@ python chapter-07/linear_regression.py
 jupyter notebook chapter-17/jupyter_workflow.ipynb
 ```
 
-Some examples generate sample data internally for demonstration purposes. Where external datasets are referenced (e.g., `housing.csv`, `sales_data.csv`), the scripts include synthetic data generation so they run out of the box without additional downloads.
+Some examples generate sample data internally for demonstration purposes. Where external datasets are referenced (e.g., `housing.csv`, `sales_data.csv`), the scripts include synthetic data generation so they run out of the box without additional downloads. The Chapter 15 script reads `data/chapter-15/monthly_sales.csv`, which is included in this repository, so run it from the repository root.
 
 ## Chapter Overview
 

@@ -1,41 +1,48 @@
 """
 Chapter 15: Time Series Analysis
-Section 15.3 — Forecasting Models: ARIMA, SARIMA, and Prophet
+Section 15.3 - Forecasting Models: ARIMA, SARIMA, and Prophet
 
 Demonstrates time series forecasting:
 - ARIMA model for trend-based data
 - SARIMA model for seasonal data
+- Seasonal naive baseline (repeat the last training year)
 - Model diagnostics and evaluation
 - Forecast visualization
 """
 
 import os
+import warnings
 
+import matplotlib
+matplotlib.use("Agg")  # save figures to files without opening a window
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+from statsmodels.tools.sm_exceptions import ConvergenceWarning, EstimationWarning
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 from statsmodels.tsa.seasonal import seasonal_decompose
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 
 
-def create_sales_data():
-    """Generate synthetic monthly sales data with trend and seasonality."""
-    np.random.seed(42)
-    n_months = 48  # 4 years
+DATA_PATH = "data/chapter-15/monthly_sales.csv"
+TEST_MONTHS = 12  # train on the first 60 months, forecast the final 12
 
-    dates = pd.date_range("2021-01-01", periods=n_months, freq="MS")
 
-    # Components
-    trend = np.linspace(100, 200, n_months)
-    seasonal = 30 * np.sin(2 * np.pi * np.arange(n_months) / 12)
-    noise = np.random.normal(0, 8, n_months)
+def load_sales_data():
+    """Load 72 months of sales (thousand units), January 2019 to December 2024."""
+    df = pd.read_csv(DATA_PATH, parse_dates=["date"], index_col="date")
+    # Tell statsmodels that the dates are month starts
+    return df["sales"].asfreq("MS")
 
-    sales = trend + seasonal + noise
 
-    ts = pd.Series(sales.round(1), index=dates, name="monthly_sales")
-    return ts
+def fit_quietly(model, **fit_options):
+    """Fit a statsmodels model without its start-parameter warnings."""
+    with warnings.catch_warnings():
+        # Harmless: these only concern the optimizer's search, not the data
+        warnings.simplefilter("ignore", EstimationWarning)
+        warnings.simplefilter("ignore", ConvergenceWarning)
+        return model.fit(**fit_options)
 
 
 def decomposition_demo(ts):
@@ -80,23 +87,23 @@ def arima_forecast(ts):
     print("STEP 2: ARIMA Forecasting")
     print("=" * 60)
 
-    # Train/test split: last 6 months as test
-    train = ts[:-6]
-    test = ts[-6:]
+    # Train/test split: last 12 months as test
+    train = ts[:-TEST_MONTHS]
+    test = ts[-TEST_MONTHS:]
 
     print(f"\n  Train period: {train.index[0].strftime('%Y-%m')} to {train.index[-1].strftime('%Y-%m')} ({len(train)} months)")
     print(f"  Test period:  {test.index[0].strftime('%Y-%m')} to {test.index[-1].strftime('%Y-%m')} ({len(test)} months)")
 
-    # Fit ARIMA(1,1,1) — simple differencing model
+    # Fit ARIMA(1,1,1): simple differencing model
     model = ARIMA(train, order=(1, 1, 1))
-    fitted = model.fit()
+    fitted = fit_quietly(model)
 
     print(f"\n  ARIMA(1,1,1) Summary:")
     print(f"    AIC: {fitted.aic:.2f}")
     print(f"    BIC: {fitted.bic:.2f}")
 
     # Forecast
-    forecast = fitted.forecast(steps=6)
+    forecast = fitted.forecast(steps=TEST_MONTHS)
 
     # Evaluate
     mae = mean_absolute_error(test, forecast)
@@ -117,19 +124,19 @@ def sarima_forecast(ts):
     print("STEP 3: SARIMA Forecasting (with Seasonality)")
     print("=" * 60)
 
-    train = ts[:-6]
-    test = ts[-6:]
+    train = ts[:-TEST_MONTHS]
+    test = ts[-TEST_MONTHS:]
 
-    # Fit SARIMA(1,1,1)(1,1,1,12)
-    model = SARIMAX(train, order=(1, 1, 1), seasonal_order=(1, 1, 1, 12))
-    fitted = model.fit(disp=False)
+    # Fit SARIMA(1,1,1)(0,1,1,12)
+    model = SARIMAX(train, order=(1, 1, 1), seasonal_order=(0, 1, 1, 12))
+    fitted = fit_quietly(model, disp=False)
 
-    print(f"\n  SARIMA(1,1,1)(1,1,1,12) Summary:")
+    print(f"\n  SARIMA(1,1,1)(0,1,1,12) Summary:")
     print(f"    AIC: {fitted.aic:.2f}")
     print(f"    BIC: {fitted.bic:.2f}")
 
     # Forecast
-    forecast = fitted.forecast(steps=6)
+    forecast = fitted.forecast(steps=TEST_MONTHS)
 
     # Evaluate
     mae = mean_absolute_error(test, forecast)
@@ -141,13 +148,27 @@ def sarima_forecast(ts):
     print(f"    RMSE: {rmse:.2f}")
     print(f"    MAPE: {mape:.1f}%")
 
+    return forecast, mae, mape
+
+
+def seasonal_naive_forecast(train, test):
+    """Baseline: repeat the last training year."""
+    print("\n\n" + "=" * 60)
+    print("STEP 4: Seasonal Naive Baseline")
+    print("=" * 60)
+
+    forecast = pd.Series(train[-12:].values, index=test.index)
+    mae = mean_absolute_error(test, forecast)
+    print(f"\n  Seasonal naive MAE: {mae:.2f}")
+
     return forecast, mae
 
 
-def visualize_forecasts(ts, train, test, arima_forecast_vals, sarima_forecast_vals):
-    """Compare ARIMA and SARIMA forecasts visually."""
+def visualize_forecasts(train, test, arima_forecast_vals, sarima_forecast_vals,
+                        naive_forecast_vals):
+    """Compare the ARIMA, SARIMA and seasonal naive forecasts visually."""
     print("\n\n" + "=" * 60)
-    print("STEP 4: Forecast Comparison Visualization")
+    print("STEP 5: Forecast Comparison Visualization")
     print("=" * 60)
 
     fig, axes = plt.subplots(2, 1, figsize=(12, 9))
@@ -157,7 +178,7 @@ def visualize_forecasts(ts, train, test, arima_forecast_vals, sarima_forecast_va
     axes[0].plot(test.index, test, "o-", color="#2E8B57", linewidth=2, markersize=6, label="Actual (Test)")
     axes[0].plot(test.index, arima_forecast_vals, "s--", color="#C00000", linewidth=2, markersize=6, label="ARIMA Forecast")
     axes[0].set_title("ARIMA(1,1,1) Forecast", fontsize=12, fontweight="bold")
-    axes[0].set_ylabel("Monthly Sales")
+    axes[0].set_ylabel("Sales (thousand units)")
     axes[0].legend()
     axes[0].grid(True, alpha=0.3)
     axes[0].axvline(x=test.index[0], color="gray", linestyle=":", alpha=0.5)
@@ -168,8 +189,9 @@ def visualize_forecasts(ts, train, test, arima_forecast_vals, sarima_forecast_va
     axes[1].plot(train.index, train, "-", color="#2B579A", linewidth=1.5, label="Training Data")
     axes[1].plot(test.index, test, "o-", color="#2E8B57", linewidth=2, markersize=6, label="Actual (Test)")
     axes[1].plot(test.index, sarima_forecast_vals, "s--", color="#FF8C00", linewidth=2, markersize=6, label="SARIMA Forecast")
-    axes[1].set_title("SARIMA(1,1,1)(1,1,1,12) Forecast", fontsize=12, fontweight="bold")
-    axes[1].set_ylabel("Monthly Sales")
+    axes[1].plot(test.index, naive_forecast_vals, ":", color="gray", linewidth=2, label="Seasonal Naive")
+    axes[1].set_title("SARIMA(1,1,1)(0,1,1,12) Forecast vs Seasonal Naive", fontsize=12, fontweight="bold")
+    axes[1].set_ylabel("Sales (thousand units)")
     axes[1].set_xlabel("Date")
     axes[1].legend()
     axes[1].grid(True, alpha=0.3)
@@ -183,8 +205,8 @@ def visualize_forecasts(ts, train, test, arima_forecast_vals, sarima_forecast_va
 
 
 if __name__ == "__main__":
-    # Generate data
-    ts = create_sales_data()
+    # Load data
+    ts = load_sales_data()
 
     # Step 1: Decompose
     decomposition_demo(ts)
@@ -193,10 +215,13 @@ if __name__ == "__main__":
     train, test, arima_fc, arima_mae = arima_forecast(ts)
 
     # Step 3: SARIMA
-    sarima_fc, sarima_mae = sarima_forecast(ts)
+    sarima_fc, sarima_mae, sarima_mape = sarima_forecast(ts)
 
-    # Step 4: Compare visually
-    visualize_forecasts(ts, train, test, arima_fc, sarima_fc)
+    # Step 4: Seasonal naive baseline
+    naive_fc, naive_mae = seasonal_naive_forecast(train, test)
+
+    # Step 5: Compare visually
+    visualize_forecasts(train, test, arima_fc, sarima_fc, naive_fc)
 
     # Final comparison
     print("\n\n" + "=" * 60)
@@ -204,8 +229,17 @@ if __name__ == "__main__":
     print("=" * 60)
     print(f"\n  {'Model':<25} {'MAE':>8}")
     print("  " + "-" * 35)
+    print(f"  {'Seasonal naive':<25} {naive_mae:>8.2f}")
     print(f"  {'ARIMA(1,1,1)':<25} {arima_mae:>8.2f}")
-    print(f"  {'SARIMA(1,1,1)(1,1,1,12)':<25} {sarima_mae:>8.2f}")
-    winner = "SARIMA" if sarima_mae < arima_mae else "ARIMA"
-    print(f"\n  → {winner} performs better on this seasonal dataset.")
-    print(f"    SARIMA captures the 12-month seasonal pattern that ARIMA misses.")
+    print(f"  {'SARIMA(1,1,1)(0,1,1,12)':<25} {sarima_mae:>8.2f}")
+
+    # Check the results against the numbers reported in the chapter
+    checks = [
+        ("SARIMA MAE (thousand units)", sarima_mae, 2.8),
+        ("SARIMA MAPE (percent)", sarima_mape, 1.6),
+        ("Seasonal naive MAE", naive_mae, 13.9),
+    ]
+    print("\n  Check against the book:")
+    for name, value, book_value in checks:
+        status = "matches" if round(value, 1) == book_value else "DOES NOT MATCH"
+        print(f"    {name:<28} {value:>5.1f}  (book: {book_value}) {status}")
