@@ -1,6 +1,6 @@
 """
 Chapter 11: Data Visualization Techniques
-Section 11.2 — Key Tools and Libraries for Crafting Visual Representations
+Section 11.2 - Key Tools and Libraries for Crafting Visual Representations
 
 Demonstrates a variety of visualization types using Matplotlib:
 - Bar charts (grouped and stacked)
@@ -54,7 +54,7 @@ def business_dashboard():
 
     # Create figure
     fig = plt.figure(figsize=(16, 12))
-    fig.suptitle("Business Analytics Dashboard — FY 2024", fontsize=16, fontweight="bold", y=0.98)
+    fig.suptitle("Business Analytics Dashboard - FY 2024", fontsize=16, fontweight="bold", y=0.98)
 
     # --- Panel 1: Grouped Bar Chart (Revenue Comparison) ---
     ax1 = fig.add_subplot(2, 3, 1)

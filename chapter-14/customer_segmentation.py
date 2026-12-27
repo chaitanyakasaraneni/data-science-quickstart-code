@@ -1,6 +1,6 @@
 """
 Chapter 14: Data Science for Business Analytics
-Section 14.3 — Customer Behavior and Sentiment Analysis
+Section 14.3 - Customer Behavior and Sentiment Analysis
 
 Demonstrates customer segmentation using RFM analysis and K-Means:
 - RFM (Recency, Frequency, Monetary) feature engineering
@@ -70,7 +70,7 @@ def rfm_analysis(df):
     """Perform RFM analysis and K-Means segmentation."""
 
     print("=" * 60)
-    print("CUSTOMER SEGMENTATION — RFM Analysis with K-Means")
+    print("CUSTOMER SEGMENTATION - RFM Analysis with K-Means")
     print("=" * 60)
 
     print(f"\nDataset: {len(df)} customers")

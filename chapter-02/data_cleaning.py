@@ -1,6 +1,6 @@
 """
 Chapter 2: Data Collection and Management
-Section 2.2 — Data Cleaning: Ensuring Data Quality
+Section 2.2 - Data Cleaning: Ensuring Data Quality
 
 Demonstrates fundamental data cleaning techniques using pandas:
 - Detecting and handling missing values

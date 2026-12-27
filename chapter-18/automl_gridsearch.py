@@ -1,6 +1,6 @@
 """
 Chapter 18: The Role of AI in Data Science
-Section 18.2 — Automation of Data Science Tasks with AI
+Section 18.2 - Automation of Data Science Tasks with AI
 
 Demonstrates automated machine learning concepts:
 - Automated hyperparameter tuning with GridSearchCV
@@ -8,6 +8,8 @@ Demonstrates automated machine learning concepts:
 - Pipeline automation (preprocessing + model)
 - Comparison of manual vs automated approaches
 """
+
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -17,7 +19,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.svm import SVC
-from sklearn.metrics import accuracy_score, classification_report
+from sklearn.metrics import accuracy_score
 import time
 
 
@@ -132,30 +134,43 @@ def automated_model_selection(X_train, X_test, y_train, y_test):
 
     start = time.time()
 
+    # Each model name maps to (pipeline, grid of hyperparameters to tune)
     models = {
-        "Logistic Regression": Pipeline([
-            ("scaler", StandardScaler()),
-            ("model", LogisticRegression(random_state=42, max_iter=1000))
-        ]),
-        "Random Forest": Pipeline([
-            ("scaler", StandardScaler()),
-            ("model", RandomForestClassifier(n_estimators=100, random_state=42))
-        ]),
-        "Gradient Boosting": Pipeline([
-            ("scaler", StandardScaler()),
-            ("model", GradientBoostingClassifier(n_estimators=100, random_state=42))
-        ]),
-        "SVM (RBF)": Pipeline([
-            ("scaler", StandardScaler()),
-            ("model", SVC(kernel="rbf", random_state=42))
-        ]),
+        "Logistic Regression": (
+            Pipeline([
+                ("scaler", StandardScaler()),
+                ("model", LogisticRegression(random_state=42, max_iter=1000))
+            ]),
+            {"model__C": [0.01, 0.1, 1, 10, 100]},
+        ),
+        "Random Forest": (
+            Pipeline([
+                ("scaler", StandardScaler()),
+                ("model", RandomForestClassifier(n_estimators=100, random_state=42))
+            ]),
+            {"model__n_estimators": [100, 200], "model__max_depth": [10, None]},
+        ),
+        "Gradient Boosting": (
+            Pipeline([
+                ("scaler", StandardScaler()),
+                ("model", GradientBoostingClassifier(n_estimators=100, random_state=42))
+            ]),
+            {"model__n_estimators": [100, 200], "model__learning_rate": [0.05, 0.1]},
+        ),
+        "SVM (RBF)": (
+            Pipeline([
+                ("scaler", StandardScaler()),
+                ("model", SVC(kernel="rbf", random_state=42))
+            ]),
+            {"model__C": [0.1, 1, 10], "model__gamma": ["scale", 0.01, 0.1]},
+        ),
     }
 
     results = []
     print(f"  {'Model':<25} {'CV Mean':>8} {'CV Std':>8} {'Test Acc':>9}")
     print("  " + "-" * 52)
 
-    for name, pipeline in models.items():
+    for name, (pipeline, _) in models.items():
         cv_scores = cross_val_score(pipeline, X_train, y_train, cv=5, scoring="accuracy")
         pipeline.fit(X_train, y_train)
         test_acc = accuracy_score(y_test, pipeline.predict(X_test))
@@ -176,34 +191,21 @@ def automated_model_selection(X_train, X_test, y_train, y_test):
     print(f"\n  Best model: {best['model']} (CV: {best['cv_mean']:.4f})")
     print(f"  Total time for all models: {elapsed:.2f}s")
 
-    # Tune the best model
+    # Tune the model that won, using its own grid
+    best_pipeline, param_grid = models[best["model"]]
     print(f"\n  Now tuning {best['model']} with GridSearchCV...")
 
-    if "Gradient" in best["model"]:
-        best_pipeline = Pipeline([
-            ("scaler", StandardScaler()),
-            ("model", GradientBoostingClassifier(random_state=42))
-        ])
-        param_grid = {
-            "model__n_estimators": [100, 200, 300],
-            "model__learning_rate": [0.01, 0.1, 0.2],
-            "model__max_depth": [3, 5, 7],
-        }
-    else:
-        best_pipeline = Pipeline([
-            ("scaler", StandardScaler()),
-            ("model", RandomForestClassifier(random_state=42))
-        ])
-        param_grid = {
-            "model__n_estimators": [100, 200, 300],
-            "model__max_depth": [10, 20, None],
-            "model__min_samples_split": [2, 5],
-        }
-
     tuned = GridSearchCV(best_pipeline, param_grid, cv=5, scoring="accuracy", n_jobs=-1)
-    tuned.fit(X_train, y_train)
+    with warnings.catch_warnings():
+        # scikit-learn 1.10+ renames C to alpha, but older versions only know C
+        warnings.filterwarnings("ignore", message="'C' was deprecated",
+                                category=FutureWarning)
+        tuned.fit(X_train, y_train)
     final_acc = accuracy_score(y_test, tuned.predict(X_test))
 
+    for param, value in tuned.best_params_.items():
+        print(f"    {param.replace('model__', '')}: {value}")
+    print(f"  Tuned CV accuracy:   {tuned.best_score_:.4f}")
     print(f"  Tuned test accuracy: {final_acc:.4f}")
 
     return final_acc
@@ -237,5 +239,7 @@ if __name__ == "__main__":
     print(f"  {'Manual (RF, default params)':<40} {acc_manual:>13.4f}")
     print(f"  {'Automated Hyperparameter Tuning':<40} {acc_tuned:>13.4f}")
     print(f"  {'Automated Model Selection + Tuning':<40} {acc_selected:>13.4f}")
-    print(f"\n  Automation improved accuracy by {(acc_selected - acc_manual)*100:.2f} percentage points")
+    change = (acc_selected - acc_manual) * 100
+    direction = "improved" if change >= 0 else "reduced"
+    print(f"\n  Automation {direction} accuracy by {abs(change):.2f} percentage points")
     print(f"  while systematically exploring a much larger search space.")

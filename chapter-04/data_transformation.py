@@ -1,6 +1,6 @@
 """
 Chapter 4: Data Wrangling and Transformation
-Section 4.2 — Techniques for Data Transformation
+Section 4.2 - Techniques for Data Transformation
 
 Demonstrates common data transformation techniques:
 - Column renaming and standardization
@@ -94,7 +94,7 @@ def transform_data(df: pd.DataFrame) -> pd.DataFrame:
     print("  Added: total_value, avg_item_price")
     lowest = df["total_value"].min()
     highest = df["total_value"].max()
-    print(f"  Total value range: ${lowest:.2f} — ${highest:.2f}")
+    print(f"  Total value range: ${lowest:.2f} to ${highest:.2f}")
 
     # --- Step 5: Min-Max Normalization ---
     print("\n" + "=" * 60)
@@ -110,7 +110,7 @@ def transform_data(df: pd.DataFrame) -> pd.DataFrame:
             print(f"  {col}: constant value {col_min} → 0.0")
         else:
             df[f"{col}_normalized"] = ((df[col] - col_min) / col_range).round(4)
-            print(f"  {col}: [{col_min} — {col_max}] → [0.0 — 1.0]")
+            print(f"  {col}: [{col_min} to {col_max}] → [0.0 to 1.0]")
 
     # --- Step 6: Bin continuous variable ---
     print("\n" + "=" * 60)

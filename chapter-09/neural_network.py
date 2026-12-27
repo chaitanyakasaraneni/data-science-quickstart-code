@@ -1,6 +1,6 @@
 """
 Chapter 9: Deep Learning and Neural Networks
-Section 9.2 — Crafting Neural Networks from the Ground Up
+Section 9.2 - Crafting Neural Networks from the Ground Up
 
 A from-scratch feedforward neural network implemented with NumPy only.
 This script intentionally avoids deep-learning frameworks (TensorFlow, PyTorch,
@@ -255,7 +255,7 @@ def create_classification_data(n: int = 1000, seed: int = 42):
 
 def train_and_evaluate() -> None:
     print("=" * 60)
-    print("NEURAL NETWORK (NumPy from scratch) — Binary Classification")
+    print("NEURAL NETWORK (NumPy from scratch) - Binary Classification")
     print("=" * 60)
 
     X, y = create_classification_data()
@@ -299,7 +299,7 @@ def train_and_evaluate() -> None:
     print(f"  Test Accuracy: {test_acc:.4f} ({test_acc * 100:.1f}%)")
     print(classification_report(y_test, y_pred_test, target_names=["Class 0", "Class 1"]))
 
-    # Plot — match the figure path the book references
+    # Plot - match the figure path the book references
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     axes[0].plot(history["loss"], label="Train Loss", color="#2B579A")
     axes[0].plot(history["val_loss"], label="Validation Loss", color="#C00000")

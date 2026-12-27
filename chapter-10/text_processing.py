@@ -1,6 +1,6 @@
 """
 Chapter 10: Natural Language Processing (NLP)
-Section 10.2 — Techniques for Text Processing
+Section 10.2 - Techniques for Text Processing
 
 Demonstrates core NLP text processing techniques:
 - Tokenization

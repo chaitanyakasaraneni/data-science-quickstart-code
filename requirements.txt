@@ -7,3 +7,5 @@ statsmodels>=0.14.0
 nltk>=3.8.0
 jupyter>=1.0.0
 notebook>=7.0.0
+# Optional, for the Spark part of chapter-12/mapreduce_word_count.py (needs Java):
+# pyspark

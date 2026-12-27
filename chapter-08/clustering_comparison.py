@@ -1,6 +1,6 @@
 """
 Chapter 8: Unsupervised Learning Techniques
-Section 8.2 — Clustering Techniques: K-Means, DBSCAN
+Section 8.2 - Clustering Techniques: K-Means, DBSCAN
 
 Demonstrates and visually compares K-Means and DBSCAN:
 - K-Means on well-separated spherical clusters
@@ -23,7 +23,7 @@ def compare_on_moons():
     print("=" * 60)
     print("COMPARISON 1: Crescent-Shaped Data (make_moons)")
     print("=" * 60)
-    print("This dataset has two interleaving crescent shapes —")
+    print("This dataset has two interleaving crescent shapes,")
     print("ideal for demonstrating DBSCAN's advantage.\n")
 
     X, y_true = make_moons(n_samples=400, noise=0.08, random_state=42)
@@ -79,7 +79,7 @@ def compare_on_blobs():
     print("\n\n" + "=" * 60)
     print("COMPARISON 2: Well-Separated Spherical Clusters (make_blobs)")
     print("=" * 60)
-    print("This dataset has compact, spherical clusters —")
+    print("This dataset has compact, spherical clusters,")
     print("ideal for K-Means.\n")
 
     X, y_true = make_blobs(n_samples=400, centers=4, cluster_std=0.8, random_state=42)
