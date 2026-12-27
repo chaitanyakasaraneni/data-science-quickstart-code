@@ -1,4 +1,4 @@
-# The Data Science Quickstart Guide — Companion Code Repository
+# The Data Science Quickstart Guide - Companion Code Repository
 
 *By [Chaitanya Krishna Kasaraneni](https://ckasaraneni.com/), [Srikar Kashyap Pulipaka](https://srikarkashyap.com/), Sarmista Thalapaneni*
 
@@ -61,19 +61,19 @@ Some examples generate sample data internally for demonstration purposes. Where 
 
 ## Chapter Overview
 
-- **Chapters 1, 6, 13, 16, 19, 20** do not have companion code — these chapters cover conceptual, ethical, or forward-looking topics best suited to prose discussion. Diagrams for these chapters are included in the book itself.
+- **Chapters 1, 6, 13, 16, 19, 20** do not have companion code; these chapters cover conceptual, ethical, or forward-looking topics best suited to prose discussion. Diagrams for these chapters are included in the book itself.
 
 ## Requirements
 
 All dependencies are listed in `requirements.txt`. The major libraries used are:
 
-- **pandas** — data manipulation and analysis
-- **numpy** — numerical computing
-- **matplotlib** — data visualization
-- **scikit-learn** — machine learning
-- **scipy** — statistical testing
-- **statsmodels** — time series analysis
-- **nltk** — natural language processing
+- **pandas** - data manipulation and analysis
+- **numpy** - numerical computing
+- **matplotlib** - data visualization
+- **scikit-learn** - machine learning
+- **scipy** - statistical testing
+- **statsmodels** - time series analysis
+- **nltk** - natural language processing
 
 The Chapter 12 script runs without extra packages. To also see its optional Spark version, install Java and run `pip install pyspark`.
 

@@ -1,6 +1,6 @@
 """
 Chapter 7: Supervised Learning Techniques
-Section 7.2 — Key Algorithms: Regression and Classification
+Section 7.2 - Key Algorithms: Regression and Classification
 
 Demonstrates supervised learning with practical examples:
 - Linear Regression for price prediction
@@ -46,7 +46,7 @@ def create_housing_data():
 def linear_regression_demo():
     """Demonstrate linear regression for house price prediction."""
     print("=" * 60)
-    print("LINEAR REGRESSION — House Price Prediction")
+    print("LINEAR REGRESSION - House Price Prediction")
     print("=" * 60)
 
     df = create_housing_data()
@@ -137,7 +137,7 @@ def create_classification_data():
 def logistic_regression_demo():
     """Demonstrate logistic regression for customer churn prediction."""
     print("\n\n" + "=" * 60)
-    print("LOGISTIC REGRESSION — Customer Churn Prediction")
+    print("LOGISTIC REGRESSION - Customer Churn Prediction")
     print("=" * 60)
 
     df = create_classification_data()

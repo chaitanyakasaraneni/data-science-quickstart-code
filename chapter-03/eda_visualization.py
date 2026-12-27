@@ -1,6 +1,6 @@
 """
 Chapter 3: Exploratory Data Analysis (EDA)
-Section 3.2 — Techniques for Visualizing Data
+Section 3.2 - Techniques for Visualizing Data
 
 Demonstrates key EDA techniques:
 - Summary statistics
@@ -62,9 +62,9 @@ def perform_eda(df):
 
     # --- Figure 1: Distribution and Relationships ---
     fig, axes = plt.subplots(2, 2, figsize=(12, 10))
-    fig.suptitle("Exploratory Data Analysis — Housing Dataset", fontsize=14, fontweight="bold")
+    fig.suptitle("Exploratory Data Analysis - Housing Dataset", fontsize=14, fontweight="bold")
 
-    # 1. Histogram — Price Distribution
+    # 1. Histogram - Price Distribution
     axes[0, 0].hist(df["price"], bins=30, edgecolor="black", color="#2B579A", alpha=0.8)
     axes[0, 0].set_title("Distribution of House Prices")
     axes[0, 0].set_xlabel("Price ($)")
@@ -72,7 +72,7 @@ def perform_eda(df):
     axes[0, 0].axvline(df["price"].median(), color="red", linestyle="--", label=f"Median: ${df['price'].median():,.0f}")
     axes[0, 0].legend()
 
-    # 2. Scatter Plot — Price vs Square Footage
+    # 2. Scatter Plot - Price vs Square Footage
     axes[0, 1].scatter(df["sqft"], df["price"], alpha=0.4, s=15, color="#2B579A")
     axes[0, 1].set_title("Price vs. Square Footage")
     axes[0, 1].set_xlabel("Square Feet")
@@ -84,7 +84,7 @@ def perform_eda(df):
     axes[0, 1].plot(x_line, p(x_line), "r--", linewidth=2, label="Trend Line")
     axes[0, 1].legend()
 
-    # 3. Box Plot — Price by Bedrooms
+    # 3. Box Plot - Price by Bedrooms
     bedroom_groups = [df[df["bedrooms"] == b]["price"].values for b in sorted(df["bedrooms"].unique())]
     bp = axes[1, 0].boxplot(bedroom_groups, tick_labels=sorted(df["bedrooms"].unique()), patch_artist=True)
     for patch in bp["boxes"]:
@@ -122,7 +122,7 @@ def perform_eda(df):
     print("=" * 60)
     print(f"  Strongest positive correlation: sqft → price ({corr['price']['sqft']:.3f})")
     print(f"  Median house price: ${df['price'].median():,.0f}")
-    print(f"  Price range: ${df['price'].min():,.0f} — ${df['price'].max():,.0f}")
+    print(f"  Price range: ${df['price'].min():,.0f} to ${df['price'].max():,.0f}")
     print(f"  Potential outliers: {(df['price'] > df['price'].quantile(0.99)).sum()} houses above 99th percentile")
 
 

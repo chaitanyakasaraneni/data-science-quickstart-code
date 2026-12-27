@@ -1,6 +1,6 @@
 """
 Chapter 5: Statistical Foundations of Data Science
-Section 5.3 — Hypothesis Testing and Its Importance
+Section 5.3 - Hypothesis Testing and Its Importance
 
 Demonstrates key hypothesis testing concepts:
 - Independent samples t-test
@@ -135,7 +135,7 @@ def one_way_anova():
 
 
 def effect_size_demo():
-    """Demonstrate why p-value alone is insufficient — effect size matters."""
+    """Demonstrate why p-value alone is insufficient - effect size matters."""
     print("\n\n" + "=" * 60)
     print("BONUS: Why Effect Size Matters")
     print("=" * 60)
@@ -143,12 +143,12 @@ def effect_size_demo():
 
     np.random.seed(42)
 
-    # Small sample — same effect, not significant
+    # Small sample - same effect, not significant
     small_ctrl = np.random.normal(50, 10, 15)
     small_treat = np.random.normal(55, 10, 15)
     _, p_small = stats.ttest_ind(small_ctrl, small_treat)
 
-    # Large sample — same effect, significant
+    # Large sample - same effect, significant
     large_ctrl = np.random.normal(50, 10, 500)
     large_treat = np.random.normal(55, 10, 500)
     _, p_large = stats.ttest_ind(large_ctrl, large_treat)
